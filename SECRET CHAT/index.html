@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hacker Chat</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- SETUP MODAL: Device + Nickname Selection -->
+  <div id="setupModal" class="modal-overlay setup-modal">
+    <div class="modal-box setup-box">
+      <cernter><h2>SECRET CHAT</h2></cernter>
+      <p class="setup-notice">⚠️ ONE PERSON ONLY ⚠️<br>This chat connects to ONE friend per session.</p>
+      
+      <div class="setup-section">
+        <label class="setup-label">SELECT YOUR DEVICE</label>
+        <div class="device-buttons">
+          <button class="device-btn" data-device="windows">💻 WINDOWS</button>
+          <button class="device-btn" data-device="ios">🍎 iOS</button>
+          <button class="device-btn" data-device="android">🤖 ANDROID</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <label class="setup-label">YOUR NICKNAME</label>
+        <input id="nicknameInput" type="text" placeholder="Enter your name..." maxlength="20" autocomplete="off">
+      </div>
+
+      <button id="setupSubmitBtn" class="ghost-button" disabled>CONTINUE</button>
+    </div>
+  </div>
+
+  <!-- CODE SHARING MODAL -->
+  <div id="codeModal" class="modal-overlay" style="display: none;">
+    <div class="modal-box code-box">
+      <h2>CONNECT TO FRIEND</h2>
+      
+      <div class="code-section">
+        <p class="section-title">YOUR SECRET CODE</p>
+        <div class="code-display" id="myCode">GENERATING...</div>
+        <button id="copyCodeBtn" class="ghost-button">COPY CODE</button>
+      </div>
+
+      <div class="divider">OR</div>
+
+      <div class="code-section">
+        <p class="section-title">PASTE FRIEND CODE</p>
+        <textarea id="friendCode" placeholder="PASTE THEIR CODE HERE"></textarea>
+        <button id="connectBtn" class="ghost-button">CONNECT</button>
+        <div class="status" id="status">waiting...</div>
+      </div>
+
+      <button id="backToSetupBtn" class="ghost-button reject">BACK</button>
+    </div>
+  </div>
+
+  <!-- VERIFICATION MODAL -->
+  <div id="verifyModal" class="modal-overlay" style="display: none;">
+    <div class="modal-box verify-box">
+      <h2>VERIFY CONNECTION</h2>
+      <p>Connecting with:</p>
+      <div class="verify-name" id="verifyName">Friend</div>
+      <p class="verify-subtitle">Is this correct?</p>
+      <div class="modal-buttons">
+        <button id="verifyYesBtn" class="ghost-button">YES</button>
+        <button id="verifyNoBtn" class="ghost-button reject">NO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CHAT WINDOW -->
+  <div id="chatWindow" class="chat-container" style="display: none;">
+    <div class="chat-header">
+      <div class="chat-info">
+        <h2 id="chatName">Chat</h2>
+        <span id="onlineStatus" class="status-indicator">●</span>
+      </div>
+      <button id="exitChatBtn" class="ghost-button exit-btn">EXIT</button>
+    </div>
+
+    <div class="messages-container" id="messagesContainer">
+      <div class="chat-logo">
+        <div class="hexagon">
+          <span>SC</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="typing-indicator" id="typingIndicator" style="display: none;">
+      <span>Friend is typing</span>
+      <div class="dots">
+        <span>.</span><span>.</span><span>.</span>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-tools">
+        <input type="file" id="fileInput" multiple accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.txt,.zip" style="display: none;">
+        <button id="attachBtn" class="tool-btn" title="Attach file">📎</button>
+        <input id="messageInput" type="text" placeholder="Type message..." autocomplete="off">
+        <button id="sendBtn" class="tool-btn send-btn">⬆</button>
+      </div>
+      <div class="message-status" id="messageStatus"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
